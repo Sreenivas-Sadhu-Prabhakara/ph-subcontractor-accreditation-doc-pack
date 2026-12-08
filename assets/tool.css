@@ -1,0 +1,110 @@
+/* Tool-specific layout on top of the shared Open MSME style.css. */
+.fine { font-size:.8rem; color:var(--ink-3); margin:4px 0 0; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.nowrap { white-space:nowrap; }
+.mono { font-family:var(--mono); font-size:.85rem; }
+textarea { width:100%; font:inherit; font-size:.95rem; padding:11px 13px; border-radius:9px; border:1px solid var(--line-2); background:var(--surface); color:var(--ink); resize:vertical; }
+input[type=date], input[type=file] { width:100%; font:inherit; font-size:.9rem; padding:9px 11px; border-radius:9px; border:1px solid var(--line-2); background:var(--surface); color:var(--ink); }
+textarea:focus, input[type=date]:focus, input[type=checkbox]:focus-visible { outline:2px solid var(--tool); outline-offset:1px; }
+label.check { display:flex; gap:8px; align-items:flex-start; font-size:.88rem; color:var(--ink-2); margin:4px 0; cursor:pointer; }
+label.check input { margin-top:4px; accent-color:var(--tool); }
+@media (max-width:620px){ .row2 { grid-template-columns:1fr; } }
+
+.settings { display:flex; gap:16px; flex-wrap:wrap; margin-top:24px; padding:14px 20px 0; }
+.settings .field { min-width:220px; flex:1; }
+
+/* status colours */
+.st-expired, .st-missing { --st:var(--bad); }
+.st-unknown, .st-expiring { --st:var(--warn); }
+.st-valid, .st-permanent { --st:var(--ok); }
+.st-na { --st:var(--ink-3); }
+
+.tiles { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; padding:18px 0 12px; }
+@media (max-width:760px){ .tiles { grid-template-columns:repeat(3,1fr); } }
+.tile { font:inherit; cursor:pointer; text-align:left; background:var(--surface); border:1px solid var(--line); border-top:3px solid var(--st); border-radius:var(--radius); padding:10px 12px; color:var(--ink); }
+.tile:hover { border-color:var(--st); }
+.tile .n { display:block; font-size:1.6rem; font-weight:800; font-variant-numeric:tabular-nums; color:var(--st); }
+.tile .k { font-size:.78rem; color:var(--ink-2); }
+.alert { margin:0 0 14px; padding:12px 14px; border-radius:8px; border:1px solid color-mix(in srgb,var(--bad) 40%,var(--line)); border-left:3px solid var(--bad); background:color-mix(in srgb,var(--bad) 7%,var(--surface)); color:var(--ink); font-size:.9rem; }
+
+section.card + section.card { margin-top:22px; }
+.reghead { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.reghead h2 { margin:0 !important; }
+.btnrow.tight { margin-top:0; }
+.btnrow .sp { margin-left:auto; }
+.filters { display:flex; gap:12px; flex-wrap:wrap; margin-top:14px; }
+.filters .grow { flex:1; min-width:200px; }
+.tablewrap { overflow-x:auto; position:relative; }
+.reg td { vertical-align:top; }
+.reg th { font-size:.78rem; color:var(--ink-2); white-space:nowrap; }
+.reg .dname { font-weight:600; }
+.acts { white-space:nowrap; }
+.btn.small { padding:6px 10px; font-size:.8rem; font-weight:500; }
+.btn.danger { color:var(--bad); border-color:color-mix(in srgb,var(--bad) 40%,var(--line-2)); }
+.badge { display:inline-block; font-size:.74rem; font-weight:700; padding:3px 8px; border-radius:999px; white-space:nowrap; color:var(--st); border:1px solid color-mix(in srgb,var(--st) 45%,var(--line)); background:color-mix(in srgb,var(--st) 9%,var(--surface)); }
+.empty { padding:18px 4px; color:var(--ink-2); }
+.linkbtn { font:inherit; background:none; border:0; padding:0; color:var(--accent); cursor:pointer; text-decoration:underline; text-underline-offset:3px; text-align:left; }
+.filebtn { position:relative; overflow:hidden; display:inline-flex; align-items:center; }
+.filebtn input { position:absolute; inset:0; opacity:0; cursor:pointer; }
+.filebtn:focus-within { outline:2px solid var(--tool); outline-offset:1px; }
+.cols.two { grid-template-columns:1fr; padding-bottom:0; }
+@media (min-width:860px){ .cols.two { grid-template-columns:1fr 1fr; align-items:start; } }
+
+/* buyers */
+.buyer { border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; margin-top:14px; }
+.bhead { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.bhead h3 { margin:0; font-size:1rem; }
+.bar { height:8px; border-radius:99px; background:var(--surface-2); border:1px solid var(--line); overflow:hidden; margin:10px 0; }
+.bar span { display:block; height:100%; background:var(--tool); }
+.blist { list-style:none; padding:0; margin:0; }
+.blist li { padding:5px 0; border-bottom:1px solid var(--line); font-size:.88rem; display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; }
+.blist .badge { min-width:8.5em; text-align:center; }
+
+/* dialogs */
+dialog { width:min(760px, calc(100vw - 24px)); max-height:calc(100vh - 24px); border:1px solid var(--line-2); border-radius:var(--radius); background:var(--surface); color:var(--ink); padding:22px; box-shadow:var(--shadow); }
+dialog::backdrop { background:rgba(10,10,14,.5); }
+dialog h2 { margin:0 0 6px; font-size:1.15rem; }
+dialog h3 { margin:16px 0 8px; font-size:1rem; }
+.rulebox { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; background:var(--surface-2); border:1px solid var(--line); border-radius:8px; padding:12px 12px 0; margin-top:12px; }
+.rulebox .field { flex:1; min-width:160px; }
+.histhead { margin:18px 0 6px; } .histhead h3 { margin:0; }
+.hist td { vertical-align:top; font-size:.85rem; }
+.errors { color:var(--bad); font-size:.88rem; min-height:1em; }
+fieldset.picks { border:1px solid var(--line); border-radius:8px; padding:8px 12px; max-height:44vh; overflow:auto; }
+fieldset.picks legend { font-size:.85rem; font-weight:600; color:var(--ink-2); padding:0 4px; }
+.pgroup { font-family:var(--mono); font-size:.72rem; text-transform:uppercase; letter-spacing:.04em; color:var(--tool-text); margin:10px 0 2px; }
+
+/* capability statement: a paper page, always light */
+.warnings { margin:0 0 10px; padding-left:18px; color:var(--warn); font-size:.85rem; }
+.warnings:empty { display:none; }
+.cap-frame { border:1px solid var(--line-2); border-radius:8px; overflow:hidden; box-shadow:var(--shadow); }
+.cap { background:#fff; color:#17161a; padding:22px 24px; font-size:.78rem; line-height:1.4; --c:var(--tool); }
+.cap h1 { margin:0; font-size:1.35rem; letter-spacing:-.02em; color:var(--c); }
+.cap section h2 { margin:10px 0 4px; font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:var(--c); border-bottom:1px solid #ddd; padding-bottom:2px; }
+.cap-head { border-bottom:2px solid var(--c); padding-bottom:8px; }
+.cap-tag { margin:2px 0 0; font-weight:600; font-size:.9rem; }
+.cap-meta { margin:4px 0 0; color:#45434d; }
+.cap-sum { margin:8px 0; }
+.cap-facts { display:flex; flex-wrap:wrap; gap:6px 18px; margin:6px 0; }
+.cap-facts div { display:flex; gap:5px; } .cap-facts dt { color:#6c6a76; } .cap-facts dd { margin:0; font-weight:700; }
+.cap-grid { display:grid; grid-template-columns:1fr 1fr; gap:0 18px; }
+.cap ul { margin:0; padding-left:15px; }
+.cap table { width:100%; border-collapse:collapse; }
+.cap th, .cap td { text-align:left; padding:2px 4px; border-bottom:1px solid #e5e5e5; }
+.cap th { font-size:.7rem; color:#6c6a76; }
+.cap-regs { margin:6px 0 0; color:#45434d; font-family:var(--mono); font-size:.7rem; }
+.cap-asof { margin:10px 0 0; color:#6c6a76; font-size:.68rem; text-align:right; }
+
+/* printing: the vault prints by default; a buyer index or the statement on demand */
+.print-sheet { display:none; }
+@media print {
+  .noprint, .tiles, .alert, .filters, dialog, .hero .lede, .fine { display:none !important; }
+  .tablewrap { overflow:visible; }
+  body.printing-pack > *:not(#pack-sheet), body.printing-cap > *:not(#cap-print) { display:none !important; }
+  body.printing-pack #pack-sheet, body.printing-cap #cap-print { display:block; }
+  #pack-sheet h1 { font-size:16pt; margin:0 0 4pt; } #pack-sheet .fine { display:block !important; }
+  #pack-sheet table { font-size:9pt; } #pack-sheet td, #pack-sheet th { border-bottom:1px solid #999; padding:4pt; }
+  #cap-print { font-size:9pt; padding:0; } #cap-print h1 { font-size:18pt; }
+  * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  @page { margin:12mm; }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ph-subcontractor-accreditation-doc-pack",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

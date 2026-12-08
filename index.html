@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>PH subcontractor accreditation doc-pack &amp; capability profile · Open MSME</title>
+  <meta name="description" content="A browser-only checklist and document vault for Philippine supplier accreditation — DTI/SEC, BIR Form 2303, mayor's and barangay permits, ISO — with expiry alerts, per-buyer readiness and a one-page capability statement. Free for small machine and fab shops.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="PH subcontractor accreditation doc-pack &amp; capability profile · Open MSME">
+  <meta property="og:description" content="Keep your accreditation papers complete and current, see what each buyer still needs, and print a one-page capability statement.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">accreditation doc-pack</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Manufacturing · Philippines</div>
+        <h1>Subcontractor accreditation doc-pack &amp; capability profile</h1>
+        <p class="lede">Keep every paper a buyer's supplier-accreditation form asks for — DTI or SEC registration, BIR Form 2303, mayor's and barangay permits, FSIC, ISO certificates — in one vault with expiry alerts. See what each prospective buyer still needs before the submission date, and print a clean one-page capability statement to send with the pack.</p>
+        <div class="who">
+          <span class="pill">Small machine &amp; fab shops</span>
+          <span class="pill reg">DTI / SEC · BIR 2303 · LGU permits</span>
+          <span class="pill">Data stays in your browser</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="card settings noprint" aria-label="Settings">
+        <div class="field">
+          <label for="entity">Business type</label>
+          <select id="entity"></select>
+        </div>
+        <div class="field">
+          <label for="window">Alert me <span class="hint">days before expiry</span></label>
+          <div class="inp has-suf"><input type="number" id="window" min="0" max="365" step="1" inputmode="numeric"><span class="suf">days</span></div>
+        </div>
+      </section>
+
+      <section class="tiles" id="tiles" aria-label="Document status"></section>
+      <p class="alert" id="alert" hidden></p>
+
+      <section class="card" id="vault">
+        <div class="reghead">
+          <h2>Document vault</h2>
+          <div class="btnrow tight noprint">
+            <button class="btn ghost" id="add-custom" type="button">Add a document type</button>
+            <button class="btn ghost" id="ics" type="button">Calendar (.ics)</button>
+            <button class="btn ghost" id="csv-out" type="button">Export CSV</button>
+            <button class="btn ghost" id="print-vault" type="button">Print checklist</button>
+          </div>
+        </div>
+        <div class="filters noprint">
+          <div class="field grow">
+            <label for="q">Search</label>
+            <input type="text" id="q" placeholder="Document, number, issuer" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="filter">Show</label>
+            <select id="filter">
+              <option value="">My checklist</option>
+              <option value="attention">Needs attention</option>
+              <option value="all">All documents, including optional</option>
+              <option value="na">Marked not applicable</option>
+            </select>
+          </div>
+        </div>
+        <div class="tablewrap">
+          <table class="breakdown reg">
+            <thead><tr><th>Document</th><th>No.</th><th>Issued</th><th>Valid until</th><th class="num">Days left</th><th>Status</th><th class="noprint"><span class="sr">Actions</span></th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="fine">Default validity periods are starting points only — open a document to change its rule, and always prefer the expiry printed on the paper. Check current rules with the issuing office.</p>
+      </section>
+
+      <section class="card noprint" id="buyers-card">
+        <div class="reghead">
+          <h2>Buyer checklists</h2>
+          <div class="btnrow tight"><button class="btn primary" id="add-buyer" type="button">Add buyer</button></div>
+        </div>
+        <p class="fine">One checklist per prospective buyer. Each document is checked on the submission date and must stay valid for the number of days you set after it.</p>
+        <div id="buyers"></div>
+        <p class="empty" id="buyers-empty">No buyers yet. Add one and tick what its supplier-accreditation form asks for.</p>
+      </section>
+
+      <section class="card noprint" id="profile-card">
+        <div class="reghead">
+          <h2>Capability profile</h2>
+          <div class="btnrow tight"><button class="btn primary" id="print-cap" type="button">Print / Save PDF</button></div>
+        </div>
+        <div class="cols two">
+          <form id="f-profile" novalidate>
+            <div class="field"><label for="p-company">Company name</label><input type="text" id="p-company" maxlength="100"></div>
+            <div class="field"><label for="p-tagline">One-line description</label><input type="text" id="p-tagline" maxlength="120" placeholder="Precision CNC machining and light fabrication"></div>
+            <div class="field"><label for="p-summary">Summary <span class="hint">under 90 words</span></label><textarea id="p-summary" rows="3" maxlength="900"></textarea></div>
+            <div class="field"><label for="p-address">Shop address</label><input type="text" id="p-address" maxlength="200"></div>
+            <div class="row2">
+              <div class="field"><label for="p-contactName">Contact person</label><input type="text" id="p-contactName" maxlength="80"></div>
+              <div class="field"><label for="p-phone">Phone</label><input type="text" id="p-phone" maxlength="40"></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="p-email">Email</label><input type="text" id="p-email" maxlength="100"></div>
+              <div class="field"><label for="p-website">Website</label><input type="text" id="p-website" maxlength="100"></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="p-founded">Year established</label><input type="text" id="p-founded" maxlength="10"></div>
+              <div class="field"><label for="p-employees">Employees</label><input type="text" id="p-employees" maxlength="20"></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="p-floorArea">Shop floor area</label><input type="text" id="p-floorArea" maxlength="30" placeholder="600 sq m"></div>
+              <div class="field"><label for="p-shifts">Shifts</label><input type="text" id="p-shifts" maxlength="30" placeholder="2 shifts, 6 days"></div>
+            </div>
+            <div class="field"><label for="p-processes">Processes <span class="hint">one per line</span></label><textarea id="p-processes" rows="4" maxlength="1500"></textarea></div>
+            <div class="field"><label for="p-machines">Machines <span class="hint">name | make &amp; model | qty | capacity — one per line</span></label><textarea id="p-machines" rows="5" maxlength="3000" placeholder="CNC lathe | Mazak QT-200 | 2 | Ø300 × 500 mm"></textarea></div>
+            <div class="field"><label for="p-materials">Materials <span class="hint">one per line</span></label><textarea id="p-materials" rows="2" maxlength="800"></textarea></div>
+            <div class="field"><label for="p-quality">Quality &amp; inspection <span class="hint">one per line</span></label><textarea id="p-quality" rows="3" maxlength="1000" placeholder="Tolerances to ±0.01 mm&#10;Height gauge, micrometers, CMM access"></textarea></div>
+            <div class="field"><label for="p-industries">Industries served <span class="hint">one per line — only real ones</span></label><textarea id="p-industries" rows="2" maxlength="600"></textarea></div>
+            <div class="field"><label for="p-otherCerts">Other certifications <span class="hint">one per line; ISO certificates in the vault are added automatically</span></label><textarea id="p-otherCerts" rows="2" maxlength="600"></textarea></div>
+            <label class="check"><input type="checkbox" id="p-showRegs"> Show registration numbers (SEC / DTI, TIN, business permit) from valid documents</label>
+          </form>
+          <div>
+            <ul class="warnings" id="cap-warn" aria-live="polite"></ul>
+            <div class="cap-frame"><article class="cap" id="cap-sheet" aria-label="Capability statement preview"></article></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card noprint" id="data-card">
+        <h2>Your data</h2>
+        <p class="fine">Everything is stored only in this browser (documents in IndexedDB). Clearing browser data deletes it — download a backup regularly and keep it with your files.</p>
+        <div class="btnrow">
+          <button class="btn ghost" id="backup" type="button">Download backup</button>
+          <label class="btn ghost filebtn">Restore backup<input type="file" id="restore" accept=".json,application/json"></label>
+          <button class="btn ghost" id="demo" type="button">Load sample data</button>
+          <span class="sp"></span>
+          <button class="btn ghost danger" id="wipe" type="button">Erase everything</button>
+        </div>
+      </section>
+
+      <section class="prose noprint">
+        <h2>How it works</h2>
+        <p>Pick your <strong>business type</strong>: a sole proprietorship registers its business name with the <strong>DTI</strong>; a corporation, One Person Corporation or partnership registers with the <strong>SEC</strong> and files a General Information Sheet every year. The vault then shows only the papers that apply to you.</p>
+        <p>For each document, record the number, issuer and issue date and attach the scanned file. The tool works out the last valid day: from the expiry you type, or from the document's rule — <em>no expiry</em> (SEC registration, BIR Form 2303), <em>to 31 December of the year issued</em> (mayor's and barangay permits), <em>a number of months from issue</em>, or <em>read it off the document</em> (ISO certificates). A document is still valid on its last day and expired the day after.</p>
+        <p>A <strong>buyer checklist</strong> lists what one buyer asks for and checks each paper on the submission date and for the days after it that you set, so a permit that lapses during the buyer's evaluation shows up as a blocker now. Print a <strong>doc-pack index</strong> to put on top of the bundle.</p>
+        <p>The <strong>capability statement</strong> is built from your profile and the vault. It lists a certification only while its document is valid, so you never send a lapsed ISO certificate by mistake.</p>
+        <details class="assumptions">
+          <summary>Rules, sources and limits</summary>
+          <p>Named sources: Business Name Law (Act No. 3883, as amended); Revised Corporation Code (RA 11232); National Internal Revenue Code, as amended (BIR Forms 2303, 1905, 1701, 1702); Local Government Code of 1991 (RA 7160); Fire Code of the Philippines (RA 9514); Social Security Act of 2018 (RA 11199); Universal Health Care Act (RA 11223); Home Development Mutual Fund Law of 2009 (RA 9679); OSH Law (RA 11058) and OSH Standards Rule 1020; DOLE Department Order No. 174, s. 2017; PD 1586; Clean Air Act (RA 8749); ISO 9001:2015 and ISO 14001:2015.</p>
+          <p>Default validity periods (for example 5 years for a DTI business name, 12 months for an FSIC, 6 months for a bank certificate) are editable starting points — check current rules, your LGU and the document itself.</p>
+          <p><strong>PEZA buyers:</strong> sales to PEZA-registered export enterprises can affect your VAT treatment, and the rules changed under the CREATE Act (RA 11534) and the Ease of Paying Taxes Act (RA 11976). This tool does not decide VAT zero-rating — ask the buyer which documents they need and check current BIR and PEZA rules.</p>
+          <p>The preset buyer lists are typical starting points, not any buyer's official requirements. Tick exactly what the buyer's accreditation form asks for.</p>
+        </details>
+        <div class="note">A record-keeping aid, not legal advice. It does not file, renew or verify any document with a government office.</div>
+      </section>
+    </div>
+  </main>
+
+  <div class="print-sheet" id="pack-sheet"></div>
+  <div class="print-sheet cap" id="cap-print"></div>
+
+  <dialog id="dlg-doc" aria-labelledby="dlg-doc-title">
+    <form id="f-doc" method="dialog" novalidate>
+      <h2 id="dlg-doc-title">Document</h2>
+      <p class="fine" id="d-basis"></p>
+      <p class="fine" id="d-hint"></p>
+      <div class="rulebox">
+        <div class="field"><label for="d-kind">Expiry rule <span class="hint">check current rules</span></label><select id="d-kind"></select></div>
+        <div class="field" id="d-months-wrap"><label for="d-months">Months</label><input type="number" id="d-months" min="1" max="240" step="1" inputmode="numeric"></div>
+        <div class="field"><label class="check"><input type="checkbox" id="d-na"> Not applicable to my shop</label></div>
+      </div>
+      <h3>Add or renew</h3>
+      <div class="row2">
+        <div class="field"><label for="d-number">Document / certificate no.</label><input type="text" id="d-number" maxlength="60"></div>
+        <div class="field"><label for="d-issuer">Issued by</label><input type="text" id="d-issuer" maxlength="100"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="d-issued">Issue / filing date</label><input type="date" id="d-issued"></div>
+        <div class="field"><label for="d-expiry">Valid until <span class="hint" id="d-expiry-hint">blank = use the rule</span></label><input type="date" id="d-expiry"></div>
+      </div>
+      <div class="field"><label for="d-files">Scanned copy <span class="hint">PDF or image, up to 10 MB each</span></label><input type="file" id="d-files" accept=".pdf,image/*" multiple></div>
+      <div class="errors" id="d-errors" role="alert"></div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit" value="save">Save</button>
+        <button class="btn ghost" type="button" data-close>Close</button>
+        <span class="sp"></span>
+        <button class="btn ghost danger" id="d-delete-type" type="button" hidden>Delete this document type</button>
+      </div>
+      <div class="histhead"><h3>On file</h3></div>
+      <div class="tablewrap">
+        <table class="breakdown hist">
+          <thead><tr><th>Issued</th><th>No.</th><th>By</th><th>Valid until</th><th>Files</th><th><span class="sr">Actions</span></th></tr></thead>
+          <tbody id="hist-rows"></tbody>
+        </table>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-custom" aria-labelledby="dlg-custom-title">
+    <form id="f-custom" method="dialog" novalidate>
+      <h2 id="dlg-custom-title">Add a document type</h2>
+      <p class="fine">For anything a buyer asks for that is not in the list — an IATF 16949 certificate, a signed supplier code of conduct, a product liability policy.</p>
+      <div class="field"><label for="u-name">Document name</label><input type="text" id="u-name" maxlength="120"></div>
+      <div class="row2">
+        <div class="field"><label for="u-kind">Expiry rule</label><select id="u-kind"></select></div>
+        <div class="field"><label for="u-months">Months <span class="hint">if valid N months</span></label><input type="number" id="u-months" min="1" max="240" step="1" value="12"></div>
+      </div>
+      <div class="errors" id="u-errors" role="alert"></div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit" value="save">Add</button>
+        <button class="btn ghost" type="button" data-close>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-buyer" aria-labelledby="dlg-buyer-title">
+    <form id="f-buyer" method="dialog" novalidate>
+      <h2 id="dlg-buyer-title">Buyer checklist</h2>
+      <div class="row2">
+        <div class="field"><label for="b-name">Buyer</label><input type="text" id="b-name" maxlength="100"></div>
+        <div class="field" id="b-preset-wrap"><label for="b-preset">Start from</label><select id="b-preset"></select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="b-deadline">Submission date <span class="hint">optional</span></label><input type="date" id="b-deadline"></div>
+        <div class="field"><label for="b-cover">Must stay valid after it</label><div class="inp has-suf"><input type="number" id="b-cover" min="0" max="730" step="1" inputmode="numeric"><span class="suf">days</span></div></div>
+      </div>
+      <div class="field"><label for="b-notes">Notes <span class="hint">contact, portal, reference no.</span></label><input type="text" id="b-notes" maxlength="200"></div>
+      <fieldset class="picks"><legend>Documents this buyer asks for</legend><div id="b-picks"></div></fieldset>
+      <div class="errors" id="b-errors" role="alert"></div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit" value="save">Save</button>
+        <button class="btn ghost" type="button" data-close>Cancel</button>
+        <span class="sp"></span>
+        <button class="btn ghost danger" id="b-delete" type="button" hidden>Delete buyer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/docpack.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
