@@ -61,9 +61,15 @@ All default periods are **user-editable starting points** labelled "check curren
 expiry printed on a document always overrides the rule.
 
 **PEZA buyers.** Selling to PEZA-registered export enterprises can affect your VAT treatment, and
-those rules changed under the CREATE Act (RA 11534) and the Ease of Paying Taxes Act (RA 11976).
-The tool does not decide VAT zero-rating or PEZA documentation — ask the buyer which papers they
-need, and check current BIR and PEZA rules.
+those rules changed under the CREATE Act (RA 11534), the Ease of Paying Taxes Act (RA 11976) and,
+most recently, the **CREATE MORE Act (RA 12066)**, in force from 28 November 2024
+([lawphil.net](https://lawphil.net/statutes/repacts/ra2024/ra_12066_2024.html), read 22 Dec 2026).
+Under CREATE MORE, 0% VAT on a sale to a registered export enterprise depends on the goods or
+services being directly attributable to its registered activity, and a buyer whose export sales fell
+below 70% of its total annual production in the preceding year loses 0% VAT on local purchases for
+the following year. The tool does not decide VAT zero-rating or PEZA documentation — before billing
+at 0%, ask the buyer for its current proof of entitlement and which papers they need, and check
+current BIR and PEZA rules.
 
 ## Install and run
 
